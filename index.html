@@ -7,16 +7,16 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
   * { box-sizing: border-box; }
-  html, body { background: #fff; color: #000; }
+  html, body { background: #000; color: #fff; color-scheme: dark; }
   body {
     margin: 0;
     font: 15px/1.45 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
     min-height: 100vh;
   }
-  a { color: #000; }
+  a { color: #fff; }
 
   header {
-    border-bottom: 2px solid #000;
+    border-bottom: 2px solid #fff;
     padding: 30px 20px 22px;
     text-align: center;
   }
@@ -46,34 +46,34 @@
     gap: 10px;
     align-items: center;
     padding: 14px 0;
-    background: #fff;
-    border-bottom: 2px solid #000;
+    background: #000;
+    border-bottom: 2px solid #fff;
   }
   .search {
     flex: 1 1 240px;
     display: flex;
     align-items: center;
     gap: 9px;
-    border: 1px solid #000;
+    border: 1px solid #fff;
     padding: 0 11px;
-    background: #fff;
+    background: #000;
   }
   .search i { font-size: 13px; }
   .search input {
     flex: 1;
     border: 0;
     outline: 0;
-    background: #fff;
-    color: #000;
+    background: #000;
+    color: #fff;
     font: inherit;
     padding: 10px 0;
   }
-  .group { display: flex; border: 1px solid #000; }
+  .group { display: flex; border: 1px solid #fff; }
   .group button {
-    background: #fff;
-    color: #000;
+    background: #000;
+    color: #fff;
     border: 0;
-    border-left: 1px solid #000;
+    border-left: 1px solid #fff;
     font: inherit;
     font-size: 13px;
     padding: 9px 12px;
@@ -81,23 +81,23 @@
     white-space: nowrap;
   }
   .group button:first-child { border-left: 0; }
-  .group button:hover { background: #000; color: #fff; }
-  .group button[aria-pressed="true"] { background: #000; color: #fff; font-weight: 700; }
+  .group button:hover { background: #fff; color: #000; }
+  .group button[aria-pressed="true"] { background: #fff; color: #000; font-weight: 700; }
 
   select, .flip {
-    background: #fff;
-    color: #000;
-    border: 1px solid #000;
+    background: #000;
+    color: #fff;
+    border: 1px solid #fff;
     font: inherit;
     font-size: 13px;
     padding: 9px 11px;
     cursor: pointer;
   }
   .flip { width: 40px; text-align: center; }
-  .flip:hover { background: #000; color: #fff; }
+  .flip:hover { background: #fff; color: #000; }
   .group button:focus-visible, select:focus-visible, .flip:focus-visible,
   .search:focus-within, .row:focus-visible {
-    outline: 2px solid #000;
+    outline: 2px solid #fff;
     outline-offset: 2px;
   }
 
@@ -112,23 +112,23 @@
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 1px solid #000;
+    border-top: 1px solid #fff;
   }
-  ul.list li { border-bottom: 1px solid #000; }
+  ul.list li { border-bottom: 1px solid #fff; }
   .row {
     display: flex;
     align-items: center;
     gap: 14px;
     padding: 11px 8px;
     text-decoration: none;
-    color: #000;
-    background: #fff;
+    color: #fff;
+    background: #000;
   }
-  .row:hover, .row:focus-visible { background: #000; color: #fff; }
+  .row:hover, .row:focus-visible { background: #fff; color: #000; }
   .row:hover .badge, .row:focus-visible .badge {
-    border-color: #fff;
-    background: #fff;
-    color: #000;
+    border-color: #000;
+    background: #000;
+    color: #fff;
   }
   .row-name {
     flex: 1 1 auto;
@@ -149,19 +149,19 @@
     font-weight: 700;
     letter-spacing: .08em;
     text-transform: uppercase;
-    border: 1px solid #000;
+    border: 1px solid #fff;
     padding: 1px 7px;
-    background: #fff;
-    color: #000;
+    background: #000;
+    color: #fff;
   }
-  .badge.solid { background: #000; color: #fff; border-color: #000; }
-  .row:hover .badge.solid, .row:focus-visible .badge.solid { background: #000; color: #fff; border-color: #fff; }
+  .badge.solid { background: #fff; color: #000; border-color: #fff; }
+  .row:hover .badge.solid, .row:focus-visible .badge.solid { background: #fff; color: #000; border-color: #000; }
   .ver, .size { min-width: 52px; text-align: right; }
   .row-meta i { font-size: 11px; }
 
   .empty {
     display: none;
-    border: 1px solid #000;
+    border: 1px solid #fff;
     padding: 28px;
     text-align: center;
     font-size: 13px;
@@ -171,7 +171,7 @@
   .empty.show { display: block; }
 
   footer {
-    border-top: 2px solid #000;
+    border-top: 2px solid #fff;
     margin-top: 10px;
     padding: 22px 20px 40px;
     text-align: center;
@@ -231,7 +231,8 @@
 
 <footer>
   Files credited to MilkdromedaStudios. Site and hosting by Crafted. Committed with Codebuff.<br>
-  These are large builds, give them a few seconds to load.
+  These are large builds, give them a few seconds to load.<br>
+  Embedding any of these builds on your own site is allowed.
 </footer>
 
 <script>
