@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Versions of Eaglercraft</title>
+<style>
+  :root {
+    --bg: #0b0d10;
+    --panel: #14181e;
+    --panel-2: #1b2029;
+    --line: #262d38;
+    --text: #e6edf3;
+    --muted: #8b97a8;
+    --accent: #6ee7a8;
+    --accent-2: #58a6ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(1100px 500px at 50% -180px, #16202b 0%, var(--bg) 62%);
+    color: var(--text);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+  }
+  header {
+    text-align: center;
+    padding: 44px 20px 22px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 4.2vw, 38px);
+    letter-spacing: -.02em;
+  }
+  h1 span { color: var(--accent); }
+  .sub {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px 60px; }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    padding: 14px 0;
+    margin-bottom: 18px;
+    background: linear-gradient(var(--bg) 78%, transparent);
+    backdrop-filter: blur(6px);
+  }
+  .search {
+    flex: 1 1 260px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0 12px;
+  }
+  .search:focus-within { border-color: var(--accent-2); }
+  .search svg { flex: none; opacity: .55; }
+  .search input {
+    flex: 1;
+    background: none;
+    border: 0;
+    outline: 0;
+    color: var(--text);
+    font: inherit;
+    padding: 10px 0;
+  }
+  .search input::placeholder { color: #62708180; }
+  .group {
+    display: flex;
+    gap: 6px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 4px;
+  }
+  .group button {
+    background: none;
+    border: 0;
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    padding: 6px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .group button:hover { color: var(--text); background: var(--panel-2); }
+  .group button[aria-pressed="true"] {
+    background: var(--accent);
+    color: #06110b;
+    font-weight: 600;
+  }
+  select, .flip {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    border-radius: 10px;
+    padding: 9px 11px;
+    cursor: pointer;
+  }
+  select:focus-visible, .flip:focus-visible, .group button:focus-visible {
+    outline: 2px solid var(--accent-2);
+    outline-offset: 1px;
+  }
+  .flip { width: 40px; text-align: center; }
+  .count { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+    gap: 10px;
+  }
+  .card {
+    display: block;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px 14px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color .15s, background .15s, transform .15s;
+  }
+  .card:hover, .card:focus-visible {
+    border-color: var(--accent-2);
+    background: var(--panel-2);
+    transform: translateY(-1px);
+    outline: none;
+  }
+  .name {
+    display: block;
+    font-weight: 600;
+    font-size: 14.5px;
+    margin-bottom: 9px;
+    overflow-wrap: anywhere;
+  }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+  }
+  .bare { color: #9cc7ff; background: #1b3252; border-color: #24406b; }
+  .client { color: #ffc9d2; background: #3d1f28; border-color: #582b38; }
+  .wasm { color: #b7f7d8; background: #16352a; border-color: #1f4a39; }
+  .js { color: #ffe0a3; background: #3a2d12; border-color: #52401a; }
+  .ver, .size { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .ver::before { content: "v"; opacity: .6; }
+  .size { margin-left: auto; }
+  .empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 60px 20px;
+    display: none;
+  }
+  .empty.show { display: block; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12.5px;
+    padding: 26px 20px 40px;
+    line-height: 1.7;
+  }
+  footer a { color: var(--accent-2); }
+</style>
+</head>
+<body>
+<header>
+  <h1>All Versions of <span>Eaglercraft</span></h1>
+  <p class="sub">Every build in one place — bare versions, modpacks and clients. Pick one to play.</p>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search by name or version…  (press /)" autocomplete="off" aria-label="Search builds">
+    </label>
+
+    <div class="group" role="group" aria-label="Type">
+      <button data-type="all" aria-pressed="true">All</button>
+      <button data-type="bare" aria-pressed="false">Bare</button>
+      <button data-type="client" aria-pressed="false">Client</button>
+    </div>
+
+    <div class="group" role="group" aria-label="Engine">
+      <button data-engine="all" aria-pressed="true">Any engine</button>
+      <button data-engine="wasm" aria-pressed="false">WASM</button>
+      <button data-engine="js" aria-pressed="false">JS</button>
+    </div>
+
+    <select id="sort" aria-label="Sort by">
+      <option value="version">Sort: version</option>
+      <option value="name">Sort: name</option>
+      <option value="type">Sort: type</option>
+      <option value="size">Sort: size</option>
+    </select>
+    <button class="flip" id="dir" aria-label="Toggle sort direction" title="Toggle direction">↑</button>
+  </div>
+
+  <p class="count" id="count"></p>
+  <main class="grid" id="list"></main>
+  <div class="empty" id="empty">Nothing matches that search.</div>
+</div>
+
+<footer>
+  Files credited to MilkdromedaStudios · site and hosting by Crafted · committed with Codebuff<br>
+  These are large builds — give them a few seconds to load.
+</footer>
+
+<script>
+const DATA = [
+  ["1.21.11-17-wasm.html","1.21.11 17 WASM","1.21.11","bare",50],
+  ["3tern4l-client-v2.1.html","3TERN4L Client V2.1","2.1","client",25],
+  ["actx-wasm-v1.8.0.html","ActX WASM v1.8.0","1.8.0","client",13],
+  ["alpha-1.0.1-01-js.html","Alpha 1.0.1 01 JS","1.0.1","bare",2],
+  ["archimedes-client.html","Archimedes Client","—","client",49],
+  ["archmc-eaglercraft-26.2.html","ArchMC Eaglercraft 26.2","26.2","bare",73],
+  ["archmc-eaglercraft-26.3.html","ArchMC Eaglercraft 26.3","26.3","bare",74],
+  ["astra-1.12.html","Astra 1.12","1.12","client",22],
+  ["astra-1.8-new.html","Astra 1.8 New","1.8","client",37],
+  ["astra-1.8.html","Astra 1.8","1.8","client",33],
+  ["astra-js.html","Astra JS","—","client",67],
+  ["astra-wasm.html","Astra WASM","—","client",56],
+  ["auraclientbeta.html","AuraClient Beta","—","client",33],
+  ["autoclient.html","AutoClient","—","client",22],
+  ["best-hacked-minecraft-no-ai.html","Best Hacked Minecraft (No AI)","—","client",62],
+  ["camo-client.html","Camo Client","—","client",24],
+  ["clminceraft-i-notmine-v6.html","clMinceraft I NotMine V6","6","client",3],
+  ["codercraft.html","CoderCraft","—","client",19],
+  ["deathclient-1.4.1-1.8-intl.html","DeathClient 1.4.1 · 1.8 Intl","1.4.1","client",33],
+  ["deathclient-1.4.1-1.8-wasm.html","DeathClient 1.4.1 · 1.8 WASM","1.4.1","client",21],
+  ["demon.html","Demon","—","client",21],
+  ["dragonx-client.html","DragonX Client","—","client",19],
+  ["dragonx-intl-v6.html","DragonX Intl V6","6","client",33],
+  ["dragonx-outspect.html","DragonX Outspect","—","client",21],
+  ["dragonx-v4.html","DragonX V4","4","client",21],
+  ["eagler-modpack-1.12.2-new.html","Eagler Modpack 1.12.2 New","1.12.2","bare",38],
+  ["eaglercraft-1.11.2.html","Eaglercraft 1.11.2","1.11.2","bare",9],
+  ["eaglercraft-1.12-en.html","Eaglercraft 1.12 EN","1.12","bare",75],
+  ["eaglercraft-1.12-intl.html","Eaglercraft 1.12 Intl","1.12","bare",80],
+  ["eaglercraft-1.12.2-wasm.html","Eaglercraft 1.12.2 WASM","1.12.2","bare",24],
+  ["eaglercraft-1.13.2-en.html","Eaglercraft 1.13.2 EN","1.13.2","bare",65],
+  ["eaglercraft-1.14-aether.html","Eaglercraft 1.14 Aether","1.14","bare",34],
+  ["eaglercraft-1.14.4-wasm.html","Eaglercraft 1.14.4 WASM","1.14.4","bare",34],
+  ["eaglercraft-1.15.2-js-en.html","Eaglercraft 1.15.2 JS EN","1.15.2","bare",65],
+  ["eaglercraft-1.15.2-wasm.html","Eaglercraft 1.15.2 WASM","1.15.2","bare",46],
+  ["eaglercraft-1.16-u3.html","Eaglercraft 1.16 u3","1.16","bare",44],
+  ["eaglercraft-1.17.html","Eaglercraft 1.17","1.17","bare",48],
+  ["eaglercraft-1.4.7.html","Eaglercraft 1.4.7","1.4.7","bare",38],
+  ["eaglercraft-26.2-modded.html","Eaglercraft 26.2 Modded","26.2","bare",90],
+  ["eaglercraft-26.2-u2.html","Eaglercraft 26.2 u2","26.2","bare",72],
+  ["eaglercraft-26.3.html","Eaglercraft 26.3","26.3","bare",87],
+  ["eaglercraft-custom-1.12.2-beta.html","Eaglercraft Custom 1.12.2 Beta","1.12.2","bare",24],
+  ["eaglercraft-explore.html","Eaglercraft Explore","—","bare",64],
+  ["eaglercraft-ir-1.12.2-wasm.html","Eaglercraft IR 1.12.2 WASM","1.12.2","bare",19],
+  ["eaglercraft-ir-1.12.2.html","Eaglercraft IR 1.12.2","1.12.2","bare",30],
+  ["eaglercraft-ir-1.2.5.html","Eaglercraft IR 1.2.5","1.2.5","bare",6],
+  ["eaglercraft-ir-1.5.2.html","Eaglercraft IR 1.5.2","1.5.2","bare",25],
+  ["eaglercraft-ir-1.6.4.html","Eaglercraft IR 1.6.4","1.6.4","bare",29],
+  ["eaglercraft-ir-1.8.8-wasm.html","Eaglercraft IR 1.8.8 WASM","1.8.8","bare",14],
+  ["eaglercraft-ir-1.8.8.html","Eaglercraft IR 1.8.8","1.8.8","bare",17],
+  ["eaglercraft-ir-a1.2.6.html","Eaglercraft IR a1.2.6","a1.2.6","bare",8],
+  ["eaglercraft-ir-b1.1.html","Eaglercraft IR b1.1","b1.1","bare",23],
+  ["eaglercraft-ir-b1.3.html","Eaglercraft IR b1.3","b1.3","bare",4],
+  ["eaglercraft-ir-b1.7.3.html","Eaglercraft IR b1.7.3","b1.7.3","bare",16],
+  ["eaglercraft-ir-c0.30-wasm.html","Eaglercraft IR c0.30 WASM","c0.30","bare",4],
+  ["eaglercraft-ir-pixelclient-1.8.8-wasm.html","Eaglercraft IR PixelClient 1.8.8 WASM","1.8.8","client",17],
+  ["eaglercraft-ir-winston-horror.html","Eaglercraft IR Winston Horror","—","bare",26],
+  ["eaglercraft-lite.html","Eaglercraft Lite","—","bare",40],
+  ["eaglercraft-magic.html","Eaglercraft Magic","—","bare",46],
+  ["eaglercraft-skyfactory.html","Eaglercraft Skyfactory","—","bare",41],
+  ["eaglercraft-tech.html","Eaglercraft Tech","—","bare",45],
+  ["eaglercraft-ultimate.html","Eaglercraft Ultimate","—","bare",74],
+  ["eaglercraft-vanilla.html","Eaglercraft Vanilla","—","bare",14],
+  ["eaglercraft-wasm-jspi-explore.html","Eaglercraft WASM JSPI Explore","—","bare",52],
+  ["eaglercraft-wasm-jspi-lite.html","Eaglercraft WASM JSPI Lite","—","bare",32],
+  ["eaglercraft-wasm-jspi-magic.html","Eaglercraft WASM JSPI Magic","—","bare",38],
+  ["eaglercraft-wasm-jspi-skyfactory.html","Eaglercraft WASM JSPI Skyfactory","—","bare",33],
+  ["eaglercraft-wasm-jspi-tech.html","Eaglercraft WASM JSPI Tech","—","bare",36],
+  ["eaglercraft-wasm-jspi-ultimate.html","Eaglercraft WASM JSPI Ultimate","—","bare",58],
+  ["eaglercraft-wasm-jspi-vanilla.html","Eaglercraft WASM JSPI Vanilla","—","bare",12],
+  ["eaglercraft-weird-chest-thing.html","Eaglercraft Weird Chest Thing","—","bare",12],
+  ["eaglercraftx-1.13-wasm.html","EaglercraftX 1.13 WASM","1.13","bare",52],
+  ["eaglercraftx-1.20.6-wasm.html","EaglercraftX 1.20.6 WASM","1.20.6","bare",53],
+  ["eaglercraftx-1.7.10-en.html","EaglercraftX 1.7.10 EN","1.7.10","bare",18],
+  ["eaglercraftx-1.7.10-wasm.html","EaglercraftX 1.7.10 WASM","1.7.10","bare",12],
+  ["eaglercraftx-1.8-en-2.html","EaglercraftX 1.8 EN (2)","1.8","bare",19],
+  ["eaglercraftx-1.8-en-copy.html","EaglercraftX 1.8 EN Copy","1.8","bare",25],
+  ["eaglercraftx-1.8-en.html","EaglercraftX 1.8 EN","1.8","bare",19],
+  ["eaglercraftx-1.8-intl-2.html","EaglercraftX 1.8 Intl (2)","1.8","bare",21],
+  ["eaglercraftx-1.8-intl.html","EaglercraftX 1.8 Intl","1.8","bare",21],
+  ["eaglercraftx-1.8-wasm.html","EaglercraftX 1.8 WASM","1.8","bare",16],
+  ["eaglercraftx-194.html","EaglercraftX 194","194","bare",17],
+  ["eaglercraftz-1.20-u4-beta-intl.html","EaglercraftZ 1.20 u4 Beta Intl","1.20","bare",50],
+  ["eaglercraftz-1.20u3-intl.html","EaglercraftZ 1.20u3 Intl","1.20","bare",50],
+  ["eaglercraftz-1.20u3-wasm.html","EaglercraftZ 1.20u3 WASM","1.20","bare",34],
+  ["eaglercreate-fast-wasm.html","EaglerCreate Fast WASM","—","bare",25],
+  ["eaglerforge-v1-1.8-en.html","EaglerForge v1 1.8 EN","1.8","bare",70],
+  ["eaglerforge-v1-1.8-intl.html","EaglerForge v1 1.8 Intl","1.8","bare",73],
+  ["eaglerlite-v1.7.2.html","EaglerLite v1.7.2","1.7.2","bare",0.05],
+  ["eaglymc-u6-js.html","EaglyMC u6 JS","u6","bare",34],
+  ["eaglymc-u6-wasm.html","EaglyMC u6 WASM","u6","bare",24],
+  ["eb-client-nextgen-cu7.html","EB Client Nextgen CU7","—","client",21],
+  ["eclient-1-5-2.html","eClient 1.5.2","1.5.2","client",16],
+  ["eclipse-wasm.html","Eclipse WASM","—","client",32],
+  ["eclipseclient-1.19-js.html","EclipseClient 1.19 JS","1.19","client",86],
+  ["entropyx-1.8-wasm.html","EntropyX 1.8 WASM","1.8","client",19],
+  ["entropyx-1.8.html","EntropyX 1.8","1.8","client",19],
+  ["evilcraft-1.21.11.html","EVILcraft 1.21.11","1.21.11","client",47],
+  ["gx-client.html","GX Client","—","client",25],
+  ["immersive-engineering-1.12-new.html","Immersive Engineering 1.12 New","1.12","bare",40],
+  ["jei-biomes-o-plenty-1.8.8.html","JEI Biomes O Plenty 1.8.8","1.8.8","bare",21],
+  ["justin-client.html","Justin Client","—","client",21],
+  ["kerosene-client.html","Kerosene Client","—","client",20],
+  ["lambda-client.html","Lambda Client","—","client",25],
+  ["liquidbounce.html","LiquidBounce","—","client",19],
+  ["mega-client.html","Mega Client","—","client",16],
+  ["nit-client.html","Nit Client","—","client",19],
+  ["nova-client.html","Nova Client","—","client",16],
+  ["pi-client.html","Pi Client","—","client",19],
+  ["prism-client.html","Prism Client","—","client",38],
+  ["ravena-notanorange.html","RavenA NotAnOrange","—","client",25],
+  ["ravenbs.html","RavenBS","—","client",15],
+  ["reborn-client.html","Reborn Client","—","client",22],
+  ["solar-client.html","Solar Client","—","client",20],
+  ["tungsahur1.21.11.html","TungSahur 1.21.11","1.21.11","client",46],
+  ["uwu-client.html","UwU Client","—","client",37],
+  ["v1.0.7-js-1.html","v1.0.7 JS","1.0.7","client",40],
+  ["v1.0.7-wasm-1.html","v1.0.7 WASM","1.0.7","client",40],
+  ["wispcraft-eaglercraft-26.2-u2.html","WispCraft Eaglercraft 26.2 u2","26.2","bare",74],
+  ["wurst-client.html","Wurst Client","—","client",27],
+  ["zeta-client.html","Zeta Client","—","client",25]
+];
+
+const builds = DATA.map(([file, name, version, type, size]) => ({
+  file, name, version, type, size,
+  engine: /wasm/i.test(file) ? "WASM" : /(^|-)js(-|\.|$)/i.test(file) ? "JS" : "—",
+  key: versionKey(version)
+}));
+
+function versionKey(v) {
+  if (!v || v === "—" || v === "u6") return [5];
+  const m = v.match(/^([abc])?(\d+(?:\.\d+)*)$/i);
+  if (!m) return [6];
+  const rank = m[1] ? { a: 0, b: 1, c: 2 }[m[1].toLowerCase()] : 3;
+  return [rank, ...m[2].split(".").map(Number)];
+}
+
+function cmp(a, b) {
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    const x = a[i] ?? -1, y = b[i] ?? -1;
+    if (x !== y) return x < y ? -1 : 1;
+  }
+  return 0;
+}
+
+const state = { q: "", type: "all", engine: "all", sort: "version", dir: 1 };
+
+const list = document.getElementById("list");
+const countEl = document.getElementById("count");
+const emptyEl = document.getElementById("empty");
+const qEl = document.getElementById("q");
+const sortEl = document.getElementById("sort");
+const dirEl = document.getElementById("dir");
+
+const fmtSize = mb => mb < 1 ? Math.max(1, Math.round(mb * 1024)) + " KB" : Math.round(mb) + " MB";
+
+function render() {
+  const q = state.q.trim().toLowerCase();
+  let items = builds.filter(b =>
+    (state.type === "all" || b.type === state.type) &&
+    (state.engine === "all" || b.engine.toLowerCase() === state.engine) &&
+    (!q || (b.name + " " + b.version + " " + b.file).toLowerCase().includes(q))
+  );
+
+  const cmpName = (x, y) => x.name.localeCompare(y.name);
+  items.sort((x, y) => {
+    switch (state.sort) {
+      case "name": return cmpName(x, y);
+      case "size": return x.size - y.size || cmpName(x, y);
+      case "type": return x.type.localeCompare(y.type) || cmpName(x, y);
+      default: return cmp(x.key, y.key) || cmpName(x, y);
+    }
+  });
+  if (state.dir === -1) items.reverse();
+
+  list.innerHTML = items.map(b => `
+    <a class="card" href="${b.file}" target="_blank" rel="noopener">
+      <span class="name">${b.name}</span>
+      <span class="meta">
+        <span class="badge ${b.type}">${b.type === "bare" ? "Bare" : "Client"}</span>
+        ${b.engine !== "—" ? `<span class="badge ${b.engine.toLowerCase()}">${b.engine}</span>` : ""}
+        ${b.key[0] < 3 || (b.version && b.version !== "—") ? `<span class="ver">${b.version}</span>` : ""}
+        <span class="size">${fmtSize(b.size)}</span>
+      </span>
+    </a>`).join("");
+
+  countEl.textContent = `${items.length} of ${builds.length} builds` +
+    (state.type !== "all" ? ` · ${state.type}` : "") +
+    (state.engine !== "all" ? ` · ${state.engine.toUpperCase()}` : "");
+  emptyEl.classList.toggle("show", items.length === 0);
+}
+
+function bindGroup(attr, key) {
+  document.querySelectorAll(`[data-${attr}]`).forEach(btn => {
+    btn.addEventListener("click", () => {
+      state[key] = btn.dataset[attr];
+      document.querySelectorAll(`[data-${attr}]`).forEach(b =>
+        b.setAttribute("aria-pressed", String(b === btn)));
+      render();
+    });
+  });
+}
+
+bindGroup("type", "type");
+bindGroup("engine", "engine");
+
+qEl.addEventListener("input", () => { state.q = qEl.value; render(); });
+sortEl.addEventListener("change", () => { state.sort = sortEl.value; render(); });
+dirEl.addEventListener("click", () => {
+  state.dir *= -1;
+  dirEl.textContent = state.dir === 1 ? "↑" : "↓";
+  render();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== qEl) {
+    e.preventDefault();
+    qEl.focus();
+  } else if (e.key === "Escape" && document.activeElement === qEl) {
+    qEl.value = "";
+    state.q = "";
+    render();
+    qEl.blur();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
