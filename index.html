@@ -524,8 +524,8 @@ function render() {
       <a class="row" href="${b.file}" target="_blank" rel="noopener">
         <span class="row-name">${b.name}</span>
         <span class="row-meta">
-          <span class="badge${b.type === "client" ? " solid" : ""}">${b.type === "bare" ? "Bare" : "Client"}</span>
-          ${b.engine ? `<span class="badge">${b.engine}</span>` : ""}
+          <span class="badge ${b.type === "client" ? "solid" : "bare"}">${b.type === "bare" ? "Bare" : "Client"}</span>
+          ${b.engine ? `<span class="badge ${b.engine.toLowerCase()}">${b.engine}</span>` : ""}
           ${b.version ? `<span class="ver">${b.version}</span>` : ""}
           <span class="size">${fmtSize(b.size)}</span>
           <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
